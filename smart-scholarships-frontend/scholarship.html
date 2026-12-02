@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>تفاصيل المنحة</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+  <script src="js/env.js"></script>
+  <script type="module" src="js/pages/scholarship.js"></script>
+</head>
+<body data-page="scholarships">
+  <a class="sr-only" href="#main" data-i18n="common.skipToContent"></a>
+  <div id="app-header"></div>
+
+  <!-- Content is rendered by js/pages/scholarship.js from GET /scholarships/{id} -->
+  <main id="main" class="container page" aria-live="polite">
+    <div class="skeleton" role="status"></div>
+  </main>
+
+  <div id="app-footer"></div>
+</body>
+</html>

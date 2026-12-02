@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>المتقدمون</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+  <script src="js/env.js"></script>
+  <script type="module" src="js/pages/applicants.js"></script>
+</head>
+<body data-page="applicants">
+  <a class="sr-only" href="#main" data-i18n="common.skipToContent"></a>
+  <div id="app-header"></div>
+
+  <main id="main" class="container page">
+    <a class="back-link" href="provider-dashboard.html" data-i18n="applicants.back"></a>
+    <div class="page-head mt-4">
+      <div>
+        <h1 id="title"></h1>
+        <p data-i18n="applicants.lead"></p>
+        <div class="pill-row mt-2" id="counts"></div>
+      </div>
+      <div class="field">
+        <label class="sr-only" for="status-filter" data-i18n="table.status"></label>
+        <select class="select" id="status-filter" style="min-height:38px;width:auto"></select>
+      </div>
+    </div>
+    <div id="table" aria-live="polite"><div class="skeleton" role="status"></div></div>
+  </main>
+
+  <div id="app-footer"></div>
+</body>
+</html>

@@ -1,0 +1,42 @@
+# Run the frontend:   docker compose up -d      →  http://localhost:8080
+# Stop:               docker compose down
+#
+# Modes (edit `environment:` or use a .env file next to this file):
+#   1) Mock mode (default)  USE_MOCK=true   → works with NO backend (fake data in the browser)
+#   2) Real backend         USE_MOCK=false  + BACKEND_URL=http://backend:8000   (nginx proxies /api → backend, no CORS)
+#   3) Real backend, direct USE_MOCK=false  + API_BASE_URL=http://localhost:8000/api/v1   (browser calls it → backend needs CORS)
+services:
+  frontend:
+    build: .
+    image: smart-scholarships-frontend:latest
+    container_name: smart-frontend
+    ports:
+      - "${FRONTEND_PORT:-8080}:80"
+    environment:
+      USE_MOCK: "${USE_MOCK:-true}"
+      DEMO_LOGIN: "${DEMO_LOGIN:-true}"
+      API_BASE_URL: "${API_BASE_URL:-}"
+      BACKEND_URL: "${BACKEND_URL:-}"
+    restart: unless-stopped
+    # depends_on:            # ← uncomment when the backend service below exists
+    #   - backend
+
+  # ---- Backend team: uncomment and adapt. Keep the service name `backend` so BACKEND_URL=http://backend:8000 works. ----
+  # backend:
+  #   build: ../backend
+  #   container_name: smart-backend
+  #   ports:
+  #     - "8000:8000"
+  #   environment:
+  #     CORS_ORIGINS: "http://localhost:8080"
+  #     DATABASE_URL: "mssql+pyodbc://..."
+  #   depends_on:
+  #     - db
+  #
+  # db:
+  #   image: mcr.microsoft.com/mssql/server:2022-latest
+  #   environment:
+  #     ACCEPT_EULA: "Y"
+  #     MSSQL_SA_PASSWORD: "ChangeMe_123!"
+  #   ports:
+  #     - "1433:1433"

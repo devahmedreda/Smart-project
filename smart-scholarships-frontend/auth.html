@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>تسجيل الدخول</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+  <script src="js/env.js"></script>
+  <script type="module" src="js/pages/auth.js"></script>
+</head>
+<body data-page="auth">
+  <a class="sr-only" href="#main" data-i18n="common.skipToContent"></a>
+  <div id="app-header"></div>
+
+  <main id="main" class="container auth-wrap">
+    <div class="card auth-card">
+      <!-- Tabs: login / register -->
+      <div class="segmented auth-tabs" role="tablist">
+        <button type="button" class="segmented__option" role="tab" id="tab-login" data-mode="login" data-i18n="auth.tabLogin"></button>
+        <button type="button" class="segmented__option" role="tab" id="tab-register" data-mode="register" data-i18n="auth.tabRegister"></button>
+      </div>
+
+      <!-- LOGIN -->
+      <section id="login-panel" role="tabpanel" aria-labelledby="tab-login">
+        <h1 data-i18n="auth.welcomeBack"></h1>
+        <p class="auth-card__lead" data-i18n="auth.loginLead"></p>
+
+        <form class="form" id="login-form" novalidate>
+          <div class="field">
+            <label class="field__label" for="login-email" data-i18n="auth.email"></label>
+            <input class="input" id="login-email" name="email" type="email" autocomplete="email" dir="ltr" required />
+            <div class="field__error" role="alert"></div>
+          </div>
+          <div class="field">
+            <label class="field__label" for="login-password" data-i18n="auth.password"></label>
+            <input class="input" id="login-password" name="password" type="password" autocomplete="current-password" dir="ltr" required />
+            <div class="field__error" role="alert"></div>
+          </div>
+          <div class="alert alert--danger" id="login-error" role="alert" hidden></div>
+          <button class="btn btn--primary btn--lg btn--block" type="submit" data-i18n="auth.loginBtn"></button>
+        </form>
+
+        <!-- Demo accounts: visible only when DEMO_LOGIN=true (see js/env.js). Remove for the final demo. -->
+        <div id="demo-box" class="mt-6" hidden>
+          <p class="text-xs text-muted text-center" data-i18n="auth.demoTitle"></p>
+          <div class="grid" style="gap:var(--space-2)">
+            <button type="button" class="btn btn--ghost btn--sm" data-demo="student" data-i18n="auth.demoStudent"></button>
+            <button type="button" class="btn btn--ghost btn--sm" data-demo="provider" data-i18n="auth.demoProvider"></button>
+            <button type="button" class="btn btn--ghost btn--sm" data-demo="admin" data-i18n="auth.demoAdmin"></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- REGISTER -->
+      <section id="register-panel" role="tabpanel" aria-labelledby="tab-register" hidden>
+        <h1 data-i18n="auth.createAccount"></h1>
+        <p class="auth-card__lead" data-i18n="auth.registerLead"></p>
+
+        <form class="form" id="register-form" novalidate>
+          <div class="field">
+            <span class="field__label" data-i18n="auth.accountType"></span>
+            <div class="segmented" id="role-picker">
+              <button type="button" class="segmented__option is-active" data-role="Student" data-i18n="auth.roleStudent"></button>
+              <button type="button" class="segmented__option" data-role="Provider" data-i18n="auth.roleProvider"></button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="reg-name"><span id="reg-name-label"></span> <span class="req">*</span></label>
+            <input class="input" id="reg-name" name="full_name" type="text" autocomplete="name" required />
+            <div class="field__error" role="alert"></div>
+          </div>
+
+          <!-- Provider-only fields -->
+          <div id="provider-fields" class="form" hidden>
+            <div class="form-row">
+              <div class="field">
+                <label class="field__label" for="reg-country"><span data-i18n="auth.country"></span> <span class="req">*</span></label>
+                <select class="select" id="reg-country" name="country"></select>
+                <div class="field__error" role="alert"></div>
+              </div>
+              <div class="field">
+                <label class="field__label" for="reg-website" data-i18n="auth.website"></label>
+                <input class="input" id="reg-website" name="official_website" type="url" dir="ltr" placeholder="https://" />
+                <div class="field__error" role="alert"></div>
+              </div>
+            </div>
+            <div class="alert alert--info" data-i18n="auth.providerNote"></div>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="reg-email"><span data-i18n="auth.email"></span> <span class="req">*</span></label>
+            <input class="input" id="reg-email" name="email" type="email" autocomplete="email" dir="ltr" required />
+            <div class="field__error" role="alert"></div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label class="field__label" for="reg-password"><span data-i18n="auth.password"></span> <span class="req">*</span></label>
+              <input class="input" id="reg-password" name="password" type="password" autocomplete="new-password" dir="ltr" required />
+              <div class="field__hint" data-i18n="auth.passwordHint"></div>
+              <div class="field__error" role="alert"></div>
+            </div>
+            <div class="field">
+              <label class="field__label" for="reg-confirm"><span data-i18n="auth.confirmPassword"></span> <span class="req">*</span></label>
+              <input class="input" id="reg-confirm" name="confirm" type="password" autocomplete="new-password" dir="ltr" required />
+              <div class="field__error" role="alert"></div>
+            </div>
+          </div>
+          <div class="alert alert--danger" id="register-error" role="alert" hidden></div>
+          <button class="btn btn--primary btn--lg btn--block" type="submit" data-i18n="auth.registerBtn"></button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <div id="app-footer"></div>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>دليل المنح</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+  <script src="js/env.js"></script>
+  <script type="module" src="js/pages/scholarships.js"></script>
+</head>
+<body data-page="scholarships">
+  <a class="sr-only" href="#main" data-i18n="common.skipToContent"></a>
+  <div id="app-header"></div>
+
+  <main id="main" class="container page">
+    <div class="page-head">
+      <div>
+        <h1 data-i18n="scholarships.title"></h1>
+        <p data-i18n="scholarships.subtitle"></p>
+      </div>
+    </div>
+
+    <div class="two-col two-col--aside-start">
+      <!-- Filters (sent as query params to GET /scholarships) -->
+      <aside class="card filters">
+        <form id="filters-form">
+          <h2 class="card__title" data-i18n="filters.title"></h2>
+
+          <div class="filters__group field">
+            <label class="filters__title" for="f-country" data-i18n="filters.country"></label>
+            <select class="select" id="f-country" name="country"></select>
+          </div>
+
+          <fieldset class="filters__group" style="border:0;padding-inline:0;margin-inline:0">
+            <legend class="filters__title" data-i18n="filters.degree"></legend>
+            <div class="check-list" id="f-degree"></div>
+          </fieldset>
+
+          <fieldset class="filters__group" style="border:0;padding-inline:0;margin-inline:0">
+            <legend class="filters__title" data-i18n="filters.funding"></legend>
+            <div class="check-list" id="f-funding"></div>
+          </fieldset>
+
+          <div class="filters__group field">
+            <label class="filters__title" for="f-major" data-i18n="filters.major"></label>
+            <select class="select" id="f-major" name="major"></select>
+          </div>
+
+          <div class="filters__group grid">
+            <button class="btn btn--primary btn--block" type="submit" data-i18n="filters.apply"></button>
+            <button class="btn btn--ghost btn--block" type="button" id="reset-filters" data-i18n="filters.reset"></button>
+          </div>
+        </form>
+      </aside>
+
+      <section>
+        <div class="results-bar">
+          <form id="search-form" class="flex gap-2 w-full" role="search" style="max-width:480px">
+            <label class="sr-only" for="q" data-i18n="home.searchPlaceholder"></label>
+            <input class="input" id="q" name="q" type="search" data-i18n-placeholder="home.searchPlaceholder" />
+            <button class="btn btn--navy" type="submit" data-i18n="common.search"></button>
+          </form>
+          <div class="flex items-center gap-2">
+            <label class="text-sm text-muted" for="sort" data-i18n="filters.sortBy"></label>
+            <select class="select" id="sort" style="min-height:38px;width:auto"></select>
+          </div>
+        </div>
+        <p class="text-sm text-muted" id="results-count" aria-live="polite"></p>
+        <div class="grid grid-2" id="results"></div>
+        <div id="pager"></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="app-footer"></div>
+</body>
+</html>

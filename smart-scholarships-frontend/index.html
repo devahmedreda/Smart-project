@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>منصة المنح الذكية</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+  <script src="js/env.js"></script>
+  <script type="module" src="js/pages/index.js"></script>
+</head>
+<body data-page="index">
+  <a class="sr-only" href="#main" data-i18n="common.skipToContent"></a>
+  <div id="app-header"></div>
+
+  <main id="main" class="container page">
+    <!-- Hero + quick search -->
+    <section class="hero">
+      <span class="hero__badge" data-i18n="home.badge"></span>
+      <h1 data-i18n="home.title"></h1>
+      <p class="hero__lead" data-i18n="home.lead"></p>
+
+      <form class="search-bar" id="hero-search" action="scholarships.html" role="search">
+        <label class="sr-only" for="hero-q" data-i18n="home.searchPlaceholder"></label>
+        <input class="input" id="hero-q" name="q" type="search" data-i18n-placeholder="home.searchPlaceholder" />
+        <label class="sr-only" for="hero-country" data-i18n="filters.country"></label>
+        <select class="select" id="hero-country" name="country"></select>
+        <label class="sr-only" for="hero-degree" data-i18n="filters.degree"></label>
+        <select class="select" id="hero-degree" name="degree"></select>
+        <button class="btn btn--primary btn--lg" type="submit" data-i18n="home.searchNow"></button>
+      </form>
+
+      <a class="hero__cta-link" href="student-profile.html" data-i18n="home.uploadCta"></a>
+    </section>
+
+    <!-- Platform numbers (static for now — see docs/ملاحظات.md §2) -->
+    <section class="stats-grid home-stats" id="home-stats"></section>
+
+    <!-- Featured scholarships -->
+    <section class="section">
+      <div class="section__head">
+        <h2 data-i18n="home.featured"></h2>
+        <a class="btn btn--ghost btn--sm" href="scholarships.html" data-i18n="home.viewAll"></a>
+      </div>
+      <div class="grid grid-3" id="featured" aria-live="polite"></div>
+    </section>
+
+    <!-- How the AI engine works -->
+    <section class="section steps">
+      <h2 data-i18n="home.howTitle"></h2>
+      <div class="grid grid-3 mt-4">
+        <div class="step">
+          <div class="step__title" data-i18n="home.step1Title"></div>
+          <p class="step__text" data-i18n="home.step1Text"></p>
+        </div>
+        <div class="step">
+          <div class="step__title" data-i18n="home.step2Title"></div>
+          <p class="step__text" data-i18n="home.step2Text"></p>
+        </div>
+        <div class="step">
+          <div class="step__title" data-i18n="home.step3Title"></div>
+          <p class="step__text" data-i18n="home.step3Text"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="app-footer"></div>
+</body>
+</html>

@@ -1,0 +1,294 @@
+/* ==========================================================================
+   Page-specific styles. Each block is scoped by a page class on <body>
+   or a section class, so pages never leak styles into each other.
+   ========================================================================== */
+
+/* ---------- Home: hero ---------- */
+.hero {
+  margin-top: var(--space-6);
+  padding: var(--space-10) var(--space-5);
+  border-radius: var(--radius-xl);
+  background: radial-gradient(120% 140% at 80% 0%, var(--color-navy-700) 0%, var(--color-navy-800) 45%, var(--color-navy-900) 100%);
+  color: #fff;
+  text-align: center;
+}
+
+.hero__badge {
+  display: inline-block;
+  padding: var(--space-1) var(--space-4);
+  border-radius: var(--radius-pill);
+  background: rgba(95, 212, 196, 0.14);
+  color: var(--color-mint);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  margin-bottom: var(--space-4);
+}
+
+.hero h1 {
+  color: #fff;
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
+}
+
+.hero__lead {
+  max-width: 640px;
+  margin: 0 auto var(--space-6);
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.hero__cta-link {
+  display: inline-block;
+  margin-top: var(--space-4);
+  color: var(--color-mint);
+  font-weight: var(--fw-bold);
+}
+
+.search-bar {
+  display: grid;
+  gap: var(--space-2);
+  max-width: 820px;
+  margin-inline: auto;
+  padding: var(--space-2);
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.search-bar .input,
+.search-bar .select {
+  border: 0;
+  background: var(--color-surface-alt);
+  color: var(--color-text);
+}
+
+.search-bar .input {
+  background: var(--color-surface);
+}
+
+@media (min-width: 760px) {
+  .search-bar { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) auto; }
+  .hero { padding: var(--space-12) var(--space-8); }
+}
+
+.section {
+  margin-top: var(--space-10);
+}
+
+.section__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.section__head h2 {
+  font-size: var(--fs-xl);
+  margin: 0;
+}
+
+.home-stats {
+  margin-top: var(--space-6);
+}
+
+/* How it works */
+.steps {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-8) var(--space-5);
+  text-align: center;
+}
+
+.step {
+  text-align: start;
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-alt);
+}
+
+.step__title {
+  font-weight: var(--fw-bold);
+  margin-bottom: var(--space-1);
+}
+
+.step__text {
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+/* ---------- Scholarships list: filters ---------- */
+.filters {
+  position: sticky;
+  top: calc(var(--header-height) + var(--space-4));
+}
+
+.filters__group + .filters__group {
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+.filters__title {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+  margin-bottom: var(--space-2);
+}
+
+.results-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-4);
+}
+
+.results-bar .input {
+  max-width: 420px;
+}
+
+@media (max-width: 959px) {
+  .filters { position: static; }
+}
+
+/* ---------- Scholarship details ---------- */
+.details-head {
+  margin-bottom: var(--space-6);
+}
+
+.details-head h1 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  margin-block: var(--space-2);
+}
+
+.back-link {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+}
+
+.req-list li + li {
+  margin-top: var(--space-2);
+}
+
+.match-breakdown {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+  font-size: var(--fs-sm);
+}
+
+.match-breakdown__row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.reason-list {
+  list-style: none;
+  padding: 0;
+  margin: var(--space-3) 0 0;
+  display: grid;
+  gap: var(--space-1);
+  font-size: var(--fs-sm);
+}
+
+.reason-list li::before {
+  content: "✓";
+  margin-inline-end: var(--space-2);
+  color: var(--color-success);
+  font-weight: var(--fw-black);
+}
+
+.reason-list--weak li::before {
+  content: "!";
+  color: var(--color-warning);
+}
+
+.similar-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.similar-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: var(--fs-sm);
+}
+
+/* ---------- Auth ---------- */
+.auth-wrap {
+  display: grid;
+  place-items: center;
+  padding-block: var(--space-10);
+}
+
+.auth-card {
+  width: min(100%, 460px);
+}
+
+.auth-card h1 {
+  font-size: var(--fs-2xl);
+  text-align: center;
+  margin-bottom: var(--space-1);
+}
+
+.auth-card__lead {
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: var(--fs-sm);
+  margin-bottom: var(--space-5);
+}
+
+.auth-tabs {
+  margin-bottom: var(--space-6);
+}
+
+/* ---------- Narrow centered form pages (profile, add scholarship) ---------- */
+.form-page {
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+.form-page__head {
+  text-align: center;
+  margin-bottom: var(--space-6);
+}
+
+.form-page__head h1 {
+  font-size: var(--fs-2xl);
+}
+
+.form-page__head p {
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+/* ---------- Dashboard helpers ---------- */
+.dash-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.dash-head h1 {
+  font-size: var(--fs-2xl);
+  margin: 0;
+}
+
+.dash-head p {
+  margin: var(--space-1) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--fs-sm);
+}
+
+.dash-section {
+  margin-top: var(--space-6);
+}

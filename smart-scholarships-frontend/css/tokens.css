@@ -1,0 +1,86 @@
+/* ==========================================================================
+   Design tokens — extracted from the Figma file "نظام ذكي للمنح الدولية".
+   Every color / radius / shadow used in the app comes from here.
+   To re-theme the app, change values here only.
+   ========================================================================== */
+
+:root {
+  /* Brand */
+  --color-navy-900: #121a3f;
+  --color-navy-800: #1b2554;   /* hero, footer, dashboard sidebar */
+  --color-navy-700: #26326b;
+  --color-navy-100: #e8ebf5;
+
+  --color-primary: #0f8b7f;    /* teal — main buttons, active links */
+  --color-primary-600: #0c7469;
+  --color-primary-100: #d5efec;
+  --color-primary-50: #ecf8f6;
+  --color-mint: #5fd4c4;       /* accent on dark backgrounds */
+
+  /* Neutrals */
+  --color-text: #1b2554;
+  --color-text-muted: #6b7280;
+  --color-text-soft: #9ca3af;
+  --color-bg: #f5f7fb;
+  --color-surface: #ffffff;
+  --color-surface-alt: #f1f3f8;
+  --color-border: #e4e7ef;
+
+  /* Status */
+  --color-success: #16a34a;
+  --color-success-bg: #dcfce7;
+  --color-warning: #d97706;
+  --color-warning-bg: #fef3c7;
+  --color-danger: #dc2626;
+  --color-danger-bg: #fee2e2;
+  --color-info: #2563eb;
+  --color-info-bg: #dbeafe;
+
+  /* Match score colors (see CONFIG.MATCH_THRESHOLDS) */
+  --match-high: var(--color-success);
+  --match-medium: #ea8a0c;
+  --match-low: var(--color-danger);
+
+  /* Typography */
+  --font-family: "Cairo", "Segoe UI", Tahoma, sans-serif;
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: 1.375rem;
+  --fs-2xl: 1.75rem;
+  --fs-3xl: 2.25rem;
+  --fw-regular: 400;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-black: 800;
+
+  /* Spacing (4px scale) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+
+  /* Shape */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 1px 2px rgba(17, 24, 39, 0.05);
+  --shadow-md: 0 4px 14px rgba(27, 37, 84, 0.08);
+  --shadow-lg: 0 12px 32px rgba(27, 37, 84, 0.14);
+
+  /* Layout */
+  --container-max: 1200px;
+  --header-height: 68px;
+  --sidebar-width: 260px;
+
+  --transition: 160ms ease;
+}
