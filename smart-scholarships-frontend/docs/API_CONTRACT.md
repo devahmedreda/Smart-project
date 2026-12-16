@@ -61,6 +61,7 @@ Every non-2xx response:
 | 422 | `VALIDATION_ERROR` | Pydantic validation (default FastAPI body) |
 | 422 | `WEAK_PASSWORD` | password policy |
 | 422 | `SCANNED_PDF` | CV has no extractable text (scanned image) |
+| 429 | `RATE_LIMITED` | login attempts exceeded the configured limit |
 
 ### 1.3 Pagination
 Query: `page` (1-based) and `page_size` (default 9, max 50). Response:
@@ -72,6 +73,13 @@ Query: `page` (1-based) and `page_size` (default 9, max 50). Response:
 - Algorithm/secret: backend's choice. Lifetime: FE reads `exp` and logs out when expired.
 - **Claims the FE reads (display/routing only, never for security):** `sub` (user id), `role`, `exp`, optional `name`.
 - The backend must take `student_id` / `provider_id` **from the token**, never from the URL/body.
+
+### 1.5 Public platform counts
+`GET /public/stats` returns live counts for the home page:
+```json
+{ "scholarships_count": 8, "providers_count": 5, "countries_count": 4 }
+```
+`scholarships_count` counts active, approved, non-deleted scholarships; `providers_count` counts verified providers; `countries_count` counts distinct countries with a public scholarship.
 
 ---
 
@@ -202,7 +210,7 @@ Newest first. Only the caller's applications.
 - `requirements_text`: one requirement per line (`\n`) — the FE renders each line as a bullet.
 - `funding_percentage`: 100 for `Full`; e.g. 75 for `Partial` (nullable).
 
-**`match` object (explainable AI — the PDF asks to show reasons, not just a number):**
+**`match` object (explainable matching — show reasons, not just a number):**
 ```json
 {
   "match_score": 92.4,          // null when the profile is incomplete
@@ -254,10 +262,10 @@ Request:
 ```
 Required: all except `description`. `201` → scholarship object with `review_status: "Pending"` (**new scholarships wait for admin approval**).
 Errors: `403 PROVIDER_NOT_VERIFIED`, `422`.
-Backend should compute and store the **embedding in ChromaDB once, here** (as the PDF recommends).
+The current backend uses a deterministic keyword overlap baseline and stores no embedding. If a trained model or vector store is added later, keep this response shape and continue computing scores on the backend.
 
 ### 🟡 `PATCH /scholarships/{id}` — Provider (owner only)
-Partial update of the fields above (+ `is_active`). `403 FORBIDDEN` if not the owner. Re-compute the embedding if text changed.
+Partial update of the fields above (+ `is_active`). `403 FORBIDDEN` if not the owner. The current keyword matcher reads scholarship text when scoring; a future embedding service would refresh its stored vector when text changes.
 
 ### 🟡 `DELETE /scholarships/{id}` — Provider (owner only)
 `204`. **Recommended: soft delete** (`is_active=false`, hidden from the provider list) to keep application history.
@@ -341,6 +349,7 @@ List → `{ "items": [scholarship objects], "total": n }`. Review request `{ "re
 | `GET/PUT /students/profile`, `POST /students/cv-upload` | `student-profile.html`, `student-dashboard.html` |
 | `GET /students/recommendations`, `/applications`, `/saved-scholarships` | `student-dashboard.html` |
 | `GET /scholarships` | `index.html`, `scholarships.html`, `scholarship.html` (similar) |
+| `GET /public/stats` | `index.html` |
 | `GET /scholarships/{id}` | `scholarship.html`, `add-scholarship.html` (edit) |
 | `POST/PATCH/DELETE /scholarships…` | `add-scholarship.html`, `provider-dashboard.html` |
 | `GET /scholarships/{id}/applicants` | `applicants.html` |
@@ -350,9 +359,9 @@ List → `{ "items": [scholarship objects], "total": n }`. Review request `{ "re
 | `GET /admin/*`, `PATCH /admin/*` | `admin-dashboard.html` |
 
 ## 9. Security checklist for the backend (the FE relies on these)
-- [ ] Every protected route checks the role via a Dependency (`Student` / `Provider` / `Admin`).
-- [ ] `student_id` / `provider_id` always come from the JWT.
-- [ ] Provider can only read/modify **their own** scholarships/applicants (403 otherwise).
-- [ ] CV upload: PDF only (check magic bytes), ≤ 5 MB, random stored file name.
-- [ ] Passwords hashed with Bcrypt; login rate-limited.
-- [ ] CORS allows only the frontend origin(s) and the `Authorization` header (not needed when using the nginx proxy — see `DOCKER.md`).
+- [x] Every protected route checks the role via a Dependency (`Student` / `Provider` / `Admin`).
+- [x] `student_id` / `provider_id` always come from the JWT.
+- [x] Provider can only read/modify **their own** scholarships/applicants (403 otherwise).
+- [x] CV upload: PDF only (check magic bytes), ≤ 5 MB, random stored file name.
+- [x] Passwords hashed with Bcrypt; login rate-limited (`429 RATE_LIMITED`).
+- [x] CORS allows only the frontend origin(s) and the `Authorization` header (not needed when using the nginx proxy — see `DOCKER.md`).

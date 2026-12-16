@@ -38,6 +38,7 @@ const STATUS_CODES = {
   413: "FILE_TOO_LARGE",
   415: "INVALID_FILE_TYPE",
   422: "VALIDATION_ERROR",
+  429: "RATE_LIMITED",
   500: "SERVER_ERROR",
 };
 
@@ -175,6 +176,11 @@ function xhrUpload(method, url, formData, headers, onProgress) {
    Endpoints — keep in sync with docs/API_CONTRACT.md
    ========================================================================== */
 export const api = {
+  public: {
+    /** GET /public/stats → live public platform counts */
+    stats: () => request("GET", "/public/stats", { auth: false }),
+  },
+
   auth: {
     /** POST /auth/register  { full_name, email, password, role, organization_name?, country?, official_website? } */
     register: (payload) => request("POST", "/auth/register", { body: payload, auth: false }),

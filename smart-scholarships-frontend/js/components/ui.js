@@ -61,7 +61,7 @@ export function matchRing(score) {
     </div>`;
 }
 
-/** Translates a structured reason/weakness from the AI engine: { code, params }. */
+/** Translates a structured match reason or weakness: { code, params }. */
 export function reasonText(item) {
   const params = { ...item.params };
   if (params.degree) params.degree = degreeLabel(params.degree);

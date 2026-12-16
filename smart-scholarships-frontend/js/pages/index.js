@@ -25,16 +25,26 @@ function fillSearchSelects() {
   );
 }
 
-/** Marketing numbers from the design. Replace with GET /stats/public if the team adds it. */
+/** Show live counts from the public API; use dashes if the API is offline. */
 function renderStats() {
   render(
     $("#home-stats"),
     html`
-      ${statCard("+250", t("home.statScholarships"))}
-      ${statCard("+45", t("home.statCountries"))}
-      ${statCard("94%", t("home.statAccuracy"), "primary")}
+      ${statCard("—", t("home.statScholarships"))}
+      ${statCard("—", t("home.statProviders"))}
+      ${statCard("100", t("home.statMatchScale"), "primary")}
       ${statCard(t("home.stat3Steps"), t("home.statSteps"))}`
   );
+  api.public.stats().then((stats) => {
+    render(
+      $("#home-stats"),
+      html`
+        ${statCard(stats.scholarships_count, t("home.statScholarships"))}
+        ${statCard(stats.providers_count, t("home.statProviders"))}
+        ${statCard("100", t("home.statMatchScale"), "primary")}
+        ${statCard(t("home.stat3Steps"), t("home.statSteps"))}`
+    );
+  }).catch(() => {});
 }
 
 async function loadFeatured() {

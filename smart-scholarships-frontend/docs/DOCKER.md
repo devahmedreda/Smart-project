@@ -1,60 +1,71 @@
-# Docker
+# تشغيل المنصة بـ Docker
 
-The frontend is static files served by **nginx**. No build step, so the image builds in seconds.
+ملف `docker-compose.yml` يشغّل الواجهة، وFastAPI، وقاعدة SQLite دائمة في شبكة واحدة.
 
-## Run it
+## التشغيل المحلي
+
+من PowerShell داخل مجلد `smart-scholarships-frontend`:
+
 ```powershell
-docker compose up -d          # build + start   →  http://localhost:8080
-docker compose logs -f        # see the "[env] ..." line printed at start
-docker compose down           # stop
-docker compose up -d --build  # rebuild after changing code
+Copy-Item .env.example .env
+docker compose up --build -d
 ```
-It starts in **mock mode** (fake data, no backend needed). Demo accounts are on the login page.
 
-## Settings (environment variables)
-Put them in a `.env` file next to `docker-compose.yml` or export them before `docker compose up`.
+- الواجهة: `http://localhost:8080`
+- توثيق الـ API التفاعلي: `http://localhost:8000/docs`
+- فحص صحة الـ Backend: `http://localhost:8000/healthz`
+- إيقاف الحاويات: `docker compose down`
+- إعادة البناء بعد تعديل الكود: `docker compose up --build -d`
 
-| Variable | Default | Meaning |
+أول تشغيل ينشئ الجداول ويضيف حسابات وبيانات تجريبية إذا كانت قاعدة البيانات فارغة. قاعدة البيانات وملفات السيرة تحفظ في volume اسمه `scholarship-data` حتى بعد إيقاف الحاويات.
+
+## إعدادات `.env`
+
+انسخ `.env.example` إلى `.env` بجانب ملف Compose. أهم القيم:
+
+| المتغير | الافتراضي المحلي | وظيفته |
 |---|---|---|
-| `FRONTEND_PORT` | `8080` | host port |
-| `USE_MOCK` | `true` | `true` = fake data in the browser; `false` = call the real backend |
-| `DEMO_LOGIN` | `true` | show the demo-account buttons (only in mock mode) |
-| `BACKEND_URL` | _(empty)_ | e.g. `http://backend:8000` → nginx **proxies `/api/` to the backend** (browser uses `/api/v1`, no CORS) |
-| `API_BASE_URL` | _(empty)_ | e.g. `http://localhost:8000/api/v1` → browser calls the backend directly (backend needs CORS). Ignored when `BACKEND_URL` is set unless you override it |
+| `FRONTEND_PORT` | `8080` | منفذ الواجهة على الجهاز |
+| `BACKEND_PORT` | `8000` | منفذ الـ API والتوثيق |
+| `USE_MOCK` | `false` | `true` لاستخدام البيانات الوهمية بالمتصفح؛ `false` للاتصال بالـ API |
+| `BACKEND_URL` | `http://backend:8000` | عنوان خدمة الـ API داخل شبكة Docker؛ nginx يمرر `/api/` لها |
+| `DATABASE_URL` | `sqlite:////data/scholarships.db` | رابط SQLAlchemy لقاعدة البيانات |
+| `SECRET_KEY` | قيمة تطوير محلية | مفتاح توقيع JWT؛ غيّره قبل أي نشر |
+| `APP_ENV` | `development` | عند `production` يرفض التطبيق المفتاح الافتراضي والـ seed التجريبي |
+| `SEED_DEMO_DATA` | `true` محليًا | إنشاء الحسابات والبيانات التجريبية مرة واحدة |
+| `UPLOAD_DIR` | `/data/uploads` | مكان حفظ ملفات PDF بأسماء عشوائية |
+| `CORS_ORIGINS` | منافذ التطوير المحلية | عناوين الواجهة المسموح لها بالاتصال المباشر |
 
-At container start `docker/40-generate-env-js.sh` writes `js/env.js` from these variables — **one image works in every mode**.
+للديمو المحلي استخدم القيم الموجودة في `.env.example`. قبل النشر، ضع مفتاحًا عشوائيًا طويلًا، واجعل `APP_ENV=production` و`SEED_DEMO_DATA=false`، ولا تستخدم حسابات الديمو. لا تضع ملف `.env` في Git.
 
-### Examples
-```text
-# .env — real backend through the proxy (recommended)
-USE_MOCK=false
-DEMO_LOGIN=false
-BACKEND_URL=http://backend:8000
+لإنشاء أول مشرف في قاعدة إنتاج فارغة، شغّل الأمر من مجلد المشروع بعد تشغيل الـAPI: `docker compose exec backend python -m app.bootstrap_admin --email admin@your-domain.example --name "Platform Administrator"`؛ سيطلب كلمة المرور داخل الطرفية.
 
-# .env — real backend running on your host (not in compose), direct calls
-USE_MOCK=false
-API_BASE_URL=http://localhost:8000/api/v1
+## استخدام الـ mock
+
+غيّر `USE_MOCK=true` و`DEMO_LOGIN=true` في `.env` ثم أعد تشغيل الواجهة:
+
+```powershell
+docker compose up -d
 ```
-If the backend runs on the host machine and the FE in Docker with the proxy, use `BACKEND_URL=http://host.docker.internal:8000`.
 
-## Adding the backend to the same compose
-`docker-compose.yml` contains a commented `backend` + `db` block. Uncomment it, point `build:` to the backend folder, keep the service name **`backend`**, and set `BACKEND_URL=http://backend:8000`. Remember `client_max_body_size 6m` is already set in the proxy for CV uploads.
+الـ mock يحفظ بياناته في `localStorage` بالمتصفح، بينما قاعدة البيانات الحقيقية تحفظها في volume. يمكن مسح بيانات العرض الوهمي من المتصفح بحذف `ssp.mockDb`.
 
-## What's inside
-| File | Role |
+## قاعدة SQL Server
+
+الـ Backend يستخدم SQLAlchemy، لذلك يمكن تغيير `DATABASE_URL` إلى رابط SQL Server مثل:
+
+```text
+mssql+pyodbc://sa:YOUR_PASSWORD@sql-server:1433/scholarships?driver=ODBC+Driver+18+for+SQL+Server&TrustServerCertificate=yes
+```
+
+يحتاج خادم التشغيل إلى Microsoft ODBC Driver 18 وأن يكون اسم المضيف ظاهرًا للـBackend. صورة الـBackend تحتوي `pyodbc` ومكتبات unixODBC لكنها لا تثبت تعريف Microsoft؛ أضف التعريف إلى صورة backend مخصصة قبل تحويل Compose إلى SQL Server. مع Python محلي، ثبّت التعريف على Windows أولًا. SQLite هي قاعدة التشغيل الافتراضية، ولا تحتاج خدمة DB منفصلة.
+
+## ملفات التشغيل
+
+| الملف | الوظيفة |
 |---|---|
-| `Dockerfile` | `nginx:1.27-alpine` + copies the pages; healthcheck on `/healthz` |
-| `docker/nginx.conf` | gzip, security headers, cache rules (`env.js` never cached, HTML revalidated), optional `/api/` proxy include |
-| `docker/40-generate-env-js.sh` | startup script: writes `env.js` and the proxy snippet |
-| `.dockerignore` | keeps docs/tools out of the image |
-
-## Troubleshooting
-| Symptom | Fix |
-|---|---|
-| Port 8080 busy | `FRONTEND_PORT=8081` |
-| Changed code but nothing changed | `docker compose up -d --build`, then hard refresh (Ctrl+F5) |
-| Page loads but still shows fake data | `USE_MOCK` is still `true`; check `docker compose logs` → `[env] USE_MOCK=...` and `http://localhost:8080/js/env.js` |
-| `502 Bad Gateway` on `/api/...` | backend not reachable from the container; check `BACKEND_URL` and that the backend service is running |
-| CORS error in the browser console | you are using `API_BASE_URL` (direct) → add CORS in FastAPI, or switch to `BACKEND_URL` (proxy) |
-| Reset the fake data | DevTools → Application → Local Storage → delete `ssp.mockDb` |
-| `exec ... no such file` at start (Windows) | the `.sh` file got CRLF line endings; `.gitattributes` forces LF — re-checkout the file |
+| `Dockerfile` | يبني صورة nginx للواجهة ويحقن إعدادات runtime |
+| `docker/nginx.conf` | يقدم الصفحات، ويضيف headers، ويضم إعداد الـ proxy |
+| `docker/40-generate-env-js.sh` | يكتب `js/env.js` وملف proxy عند بدء حاوية الواجهة |
+| `../backend/Dockerfile` | يبني FastAPI وPython dependencies |
+| `docker-compose.yml` | يربط الواجهة والـ API والبيانات الدائمة |

@@ -1,79 +1,56 @@
-# Backend Handover — how to connect the frontend
+# Backend implementation and frontend connection
 
-This is the checklist for the backend team. Read `API_CONTRACT.md` first (the endpoints), then follow the steps here.
+The API described in [API_CONTRACT.md](API_CONTRACT.md) is implemented in the sibling `backend/` directory. The frontend's `js/mocks/server.js` remains available as a browser-only demo reference.
 
-## 0. TL;DR
-1. Implement the endpoints in `API_CONTRACT.md` (🟢 = in the PDF, 🟡 = new, needed by the screens).
-2. Make sure CORS (or the nginx proxy) is set up (§2).
-3. Seed the demo data (§4).
-4. Flip the frontend from mock to real (§3) and walk through the **smoke test** (§5).
+## Start the complete app
 
-## 1. Priority order (so the frontend can integrate early)
-Matches the PDF rule *"core first: Auth → Scholarships → Matching"*.
+From this directory:
 
-| # | Endpoints | Unblocks screens |
-|---|---|---|
-| 1 | `POST /auth/register`, `POST /auth/login`, `GET /auth/me` | `auth.html`, every role guard |
-| 2 | `GET /scholarships`, `GET /scholarships/{id}` | `index`, `scholarships`, `scholarship` (public part) |
-| 3 | `GET/PUT /students/profile`, `POST /students/cv-upload` | `student-profile` |
-| 4 | `GET /students/recommendations`, `POST /applications/apply`, `GET /students/applications` | `student-dashboard`, apply flow |
-| 5 | `POST/PATCH/DELETE /scholarships`, `GET /providers/me/*` | `provider-dashboard`, `add-scholarship` |
-| 6 | `GET /scholarships/{id}/applicants`, `PATCH /applications/{id}/status` | `applicants` |
-| 7 | `GET /admin/*`, `PATCH /admin/*` | `admin-dashboard` |
-| 8 | saved-scholarships (optional) | favorites button/tab |
-
-Note: mock mode is all-or-nothing today (`USE_MOCK`). If you want to switch one endpoint group at a time while you are still building, ask and we will add a per-group switch (small change in `api.js`).
-
-## 2. CORS or proxy (pick one)
-
-**Option A — nginx proxy (recommended, no CORS at all).** In `docker-compose.yml` set `USE_MOCK=false` and `BACKEND_URL=http://backend:8000`. The browser calls `http://localhost:8080/api/v1/...` and nginx forwards it. See `DOCKER.md`.
-
-**Option B — direct calls.** The browser calls the backend origin directly, so FastAPI needs:
-```python
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["http://localhost:8080", "http://127.0.0.1:5500"],  # Docker + VS Code Live Server
-    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
-    allow_headers=["Authorization", "Content-Type", "Accept", "Accept-Language"],
-)
+```powershell
+Copy-Item .env.example .env
+docker compose up --build -d
 ```
-Don't use `allow_origins=["*"]` together with credentials. The FE sends the token in a header, not cookies, so `allow_credentials` is not needed.
 
-## 3. Switching the frontend to the real API
+The Compose setup uses the real FastAPI service by default. nginx forwards `/api/v1/*` to `backend:8000`, so the browser does not need CORS for this path. The API docs are at `http://localhost:8000/docs`.
 
-| How you run the FE | Change |
-|---|---|
-| Docker | `.env` next to `docker-compose.yml`: `USE_MOCK=false` and `BACKEND_URL=http://backend:8000` (proxy) **or** `API_BASE_URL=http://localhost:8000/api/v1` (direct) → `docker compose up -d` |
-| Live Server / any static server | edit `js/env.js`: `USE_MOCK: false`, `API_BASE_URL: "http://localhost:8000/api/v1"` |
+## Start only the backend
 
-Also set `DEMO_LOGIN=false` for the final demo (hides the demo-account buttons).
+From the repository root:
 
-## 4. Seed data the screens expect
-The mock uses `js/mocks/seed.js`. Reproduce the same in SQL Server so the demo looks identical:
-- 1 **Admin**, 5 **students** (one with an empty profile), 7 **providers** (5 verified, 2 not), 10 **scholarships** (one `Pending` review, one expired/inactive), 7 **applications** in all 4 statuses.
-- Demo accounts used by the "demo login" buttons (only shown when `USE_MOCK=true`): `ahmed@student.test`, `chevening@provider.test`, `admin@smart.test`.
-- PDF suggestion: 20 scholarships + 50 test CVs for the performance test.
+```powershell
+cd backend
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+uvicorn app.main:app --reload
+```
 
-## 5. Integration smoke test (do this after switching)
-1. Register a new student → you land on `student-dashboard` (token saved in `localStorage` key `ssp.token`).
-2. `student-profile`: fill degree/major/GPA, upload a PDF → text + skills appear, completion rises.
-3. `scholarships` → open one → match ring + reasons shown → submit a statement ≥ 50 chars → status "Pending".
-4. Apply again → error message (`ALREADY_APPLIED`).
-5. Log in as the provider → `provider-dashboard` shows stats → open applicants → sorted by score → Accept one.
-6. Log in as the student → `student-dashboard → My applications` shows the new status.
-7. Log in as admin → verify a pending provider; approve a pending scholarship → it appears in the public list.
-8. **Permissions:** with a student token call a provider endpoint → `403`; with provider A's token request provider B's applicants → `403`.
+The backend creates tables on its first startup. By default it uses `backend/data/scholarships.db`; change `DATABASE_URL` for another SQLAlchemy database. To connect the frontend directly, set `API_BASE_URL=http://localhost:8000/api/v1`, `USE_MOCK=false`, and add the frontend origin to `CORS_ORIGINS`.
 
-Open DevTools → Network: every failing call should show `{ "detail", "code" }`.
+## Demo accounts
 
-## 6. What the frontend does NOT do (so the backend must)
-- **Authorization** — the FE only hides things. All role/ownership checks are the backend's job.
-- **Match score** — never calculated in the browser (mock mode has a fake one for demos only).
-- **Profile completion %** — computed by the backend, displayed by the FE.
-- **File validation** — FE checks type/size for UX only.
+These seeded users are for local development only:
 
-## 7. Known gaps / decisions still open
-See `docs/ملاحظات.md` (sections 2–3) — the team notes. Short list: login JSON vs form-data, IDs int vs UUID, TOEFL support, GPA scale, favorites table, public stats endpoint.
+| Role | Email | Password |
+|---|---|---|
+| Student | `ahmed@student.test` | `Student@1234` |
+| Verified Provider | `chevening@provider.test` | `Provider@1234` |
+| Unverified Provider | `pending@provider.test` | `Provider@1234` |
+| Admin | `admin@smart.test` | `Admin@1234` |
 
-## 8. Contact
-Frontend owner: see the project README. Open an issue or message with the **endpoint name + request/response sample**; we'll update the contract and the mock in the same PR.
+`SEED_DEMO_DATA` adds the set once, only to an empty database. Set it to `false` outside local development.
+
+For an empty production database, create the first administrator from the backend CLI: `python -m app.bootstrap_admin --email admin@your-domain.example --name "Platform Administrator"`. It prompts for the password and does not expose admin registration in the public API.
+
+## Implementation notes
+
+- FastAPI routers are split into authentication, student, scholarship, application/provider/admin modules under `backend/app/routers/`.
+- All protected actions read the account from a signed bearer JWT, then enforce the role and the provider's ownership in the API.
+- CV files are checked for the `.pdf` extension, size, and `%PDF` signature. Extracted text and detected skills go to the student profile; the private file is stored under a random name.
+- Match scores use a readable keyword overlap baseline and GPA points. This is an explainable prototype and does not call a trained model or ChromaDB. The score and reasons are computed on the backend, never trusted from the browser.
+- The default SQLite database is stored in Docker's `scholarship-data` volume. SQL Server can be selected with a SQLAlchemy URL and Microsoft ODBC Driver 18.
+- For the full explanation of the API, data model, frontend, and request flow, see [شرح-المشروع.md](شرح-المشروع.md).
+
+## Contract changes
+
+The endpoint paths and payloads follow `API_CONTRACT.md`. If a UI change needs a new field or endpoint, update the contract and the corresponding backend route and mock together. The backend currently supports the optional saved-scholarship endpoints as well.

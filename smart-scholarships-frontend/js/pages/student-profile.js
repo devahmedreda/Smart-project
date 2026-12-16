@@ -2,7 +2,7 @@
  * student-profile.html — academic profile + CV upload.
  * - GET  /students/profile        → fill the form
  * - PUT  /students/profile        → save degree / major / GPA / English / skills
- * - POST /students/cv-upload      → multipart PDF → backend extracts text + skills (AI engine)
+ * - POST /students/cv-upload      → multipart PDF → backend extracts text + known skills for matching
  * The "completion" percentage comes from the backend response (same rule the apply endpoint enforces).
  */
 import { initPage } from "../app.js";

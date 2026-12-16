@@ -23,7 +23,7 @@ Guard behaviour: not logged in → `auth.html?next=<page>`; wrong role → that 
 ---
 
 ## index.html — Home
-Hero with quick search (submits `q`, `country`, `degree` to `scholarships.html`), platform numbers (**static** for now — a public stats endpoint is suggested in the notes), 3 featured scholarships (sorted by match for students, newest otherwise), "how the AI engine works".
+Hero with quick search (submits `q`, `country`, `degree` to `scholarships.html`), live platform counts from `GET /public/stats`, 3 featured scholarships (sorted by match for students, newest otherwise), and an explanation of the profile-matching process.
 
 ## scholarships.html — Directory
 Search box, filters (country select; degree & funding checkboxes; major select), sort (newest / deadline / match for students), pagination (9 per page).

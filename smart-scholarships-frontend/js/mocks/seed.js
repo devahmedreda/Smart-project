@@ -70,7 +70,7 @@ export function createSeed() {
     },
   ];
 
-  // `keywords` is mock-only: it fakes the semantic similarity of the AI engine.
+  // `keywords` is mock-only: it simulates the backend's profile-to-scholarship comparison.
   const scholarships = [
     {
       id: 1, provider_id: 1, title: "منحة تشيفنينج البريطانية للقيادات", country: "UK", target_degree: "Master", required_major: "Any",

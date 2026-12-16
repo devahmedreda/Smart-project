@@ -119,7 +119,7 @@ function completion(profile) {
 const isProfileReady = (profile) => Boolean(profile && profile.gpa !== null && profile.gpa !== undefined && profile.degree_level && profile.cv_file_name);
 
 /**
- * Simplified version of the AI engine (section 6 of the project document).
+ * Demo-only version of the match formula described in the API contract.
  * GPA part (30): 30 if gpa >= min, else (gpa / min) * 20.
  * Similarity part (70): faked with keyword overlap between the CV/skills and the scholarship.
  */
@@ -541,6 +541,15 @@ route("GET", "/providers/me/stats", ({ db, token }) => {
 });
 
 /* ----- admin ----- */
+route("GET", "/public/stats", ({ db }) => {
+  const scholarships = db.scholarships.filter((scholarship) => !scholarship.deleted && isPublic(scholarship));
+  return ok({
+    scholarships_count: scholarships.length,
+    providers_count: db.providers.filter((provider) => provider.is_verified).length,
+    countries_count: new Set(scholarships.map((scholarship) => scholarship.country)).size,
+  });
+});
+
 route("GET", "/admin/stats", ({ db, token }) => {
   authUser(db, token, [ROLES.ADMIN]);
   const scores = db.applications.map((a) => a.ai_match_score);

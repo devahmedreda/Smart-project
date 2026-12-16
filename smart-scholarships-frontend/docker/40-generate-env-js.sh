@@ -24,6 +24,7 @@ location /api/ {
     proxy_set_header X-Forwarded-For \$proxy_add_x_forwarded_for;
     proxy_set_header X-Forwarded-Proto \$scheme;
     client_max_body_size 6m;   # CV upload limit (5MB + multipart overhead)
+    error_page 413 = @file_too_large;
 }
 CONF
   echo "[env] proxying /api/ -> ${BACKEND_URL}"

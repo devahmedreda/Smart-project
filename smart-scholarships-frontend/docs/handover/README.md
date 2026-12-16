@@ -13,4 +13,4 @@ One file per delivery step. Each has: **what was done · files · how to try · 
 | 07 | Docker | [07-docker.md](07-docker.md) |
 | 08 | QA & polish | [08-qa-polish.md](08-qa-polish.md) |
 
-Backend team: start with **02** and `../API_CONTRACT.md`, then `../BACKEND_HANDOVER.md`.
+The API is implemented in `../../backend/`. Use `../API_CONTRACT.md` as the shared contract and `../BACKEND_HANDOVER.md` for integration notes; the handover files describe the frontend delivery history.
