@@ -12,7 +12,7 @@ Compose starts the real API and database by default. First startup creates the d
 
 To use the browser-only mock instead, set `USE_MOCK=true` and `DEMO_LOGIN=true` in `.env`. The mock remains available for demos without API calls.
 
-Without Docker: start the backend from `../backend` using `uvicorn app.main:app --reload`, then serve this folder with any static server (VS Code *Live Server*; ES modules don't run from `file://`). Backend setup and database notes are in [docs/شرح-المشروع.md](docs/شرح-المشروع.md).
+Without Docker: start the backend from `../backend` using `uvicorn app.main:app --reload`, then serve this folder with any static server (VS Code *Live Server*; ES modules don't run from `file://`). Backend setup and database notes are in [شرح المشروع](../docs/frontend/شرح-المشروع.md).
 
 ## Development demo accounts
 | Role | Email | Password |
@@ -38,25 +38,27 @@ uvicorn app.main:app --reload
 The default local database file is `backend/data/scholarships.db`. Set environment variables as described in [backend/.env.example](../backend/.env.example) when you need a different database or frontend origin.
 
 ## Pages
-`index` · `scholarships` · `scholarship?id=` · `auth` · `student-profile` · `student-dashboard` · `provider-dashboard` · `add-scholarship` · `applicants?scholarshipId=` · `admin-dashboard` — see [docs/PAGES.md](docs/PAGES.md).
+`index` · `scholarships` · `scholarship?id=` · `auth` · `student-profile` · `student-dashboard` · `provider-dashboard` · `add-scholarship` · `applicants?scholarshipId=` · `admin-dashboard` — see [دليل الصفحات](../docs/frontend/PAGES.md).
 
 ## Documentation
 | Doc | For |
 |---|---|
-| [docs/API_CONTRACT.md](docs/API_CONTRACT.md) | **Backend** — every endpoint, JSON shapes, error codes |
-| [docs/شرح-المشروع.md](docs/شرح-المشروع.md) | **الفريق والمناقشة** — شرح عربي للواجهة والـBackend والداتا والتشغيل |
-| [docs/شرح-المسارات/README.md](docs/شرح-المسارات/README.md) | شرح عربي مستقل لكل مسار تنفيذ، مع الرسومات ولقطات قاعدة البيانات |
-| [docs/BACKEND_HANDOVER.md](docs/BACKEND_HANDOVER.md) | API implementation, database configuration, and integration notes |
-| [docs/ملاحظات.md](docs/ملاحظات.md) | **Team** — missing endpoints and decisions to agree on |
-| [docs/handover/](docs/handover/README.md) | One handover file per delivery step |
-| [docs/PAGES.md](docs/PAGES.md) | What each screen does and which APIs it calls |
-| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Structure, data flow, decisions, how to add things |
-| [docs/AUTH_FLOW.md](docs/AUTH_FLOW.md) · [docs/I18N_RTL.md](docs/I18N_RTL.md) · [docs/DOCKER.md](docs/DOCKER.md) · [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) | Auth, languages/RTL, Docker, conventions |
+| [عقد API](../docs/frontend/API_CONTRACT.md) | **Frontend وBackend** — مسارات API والحقول وأكواد الأخطاء |
+| [شرح المشروع](../docs/frontend/شرح-المشروع.md) | شرح عربي للواجهة والـBackend والبيانات والتشغيل |
+| [Project Guide](../docs/project-guide/README.md) | شرح كل مسار والرسومات ولقطات قاعدة البيانات |
+| [تسليم Backend](../docs/frontend/BACKEND_HANDOVER.md) | API implementation, database configuration, and integration notes |
+| [ملاحظات الفريق](../docs/frontend/ملاحظات.md) | قرارات المشروع ونقاط التكامل |
+| [ملفات التسليم](../docs/frontend/handover/README.md) | ملف لكل مرحلة تسليم |
+| [دليل الصفحات](../docs/frontend/PAGES.md) | وظيفة كل شاشة ومسارات API التي تستخدمها |
+| [معمارية النظام](../docs/frontend/ARCHITECTURE.md) | البنية وتدفق البيانات وقرارات التنفيذ |
+| [التوثيق والتطوير](../docs/frontend/AUTH_FLOW.md) · [اللغات وRTL](../docs/frontend/I18N_RTL.md) · [Docker](../docs/frontend/DOCKER.md) · [المساهمة](../docs/frontend/CONTRIBUTING.md) | أدلة تطوير وتشغيل |
 
 ## Structure
 ```
-*.html  css/  js/{api,auth,config,i18n,app}.js  js/{components,pages,mocks,utils,i18n}/  assets/  docker/  tools/  docs/
+*.html  css/  js/{api,auth,config,i18n,app}.js  js/{components,pages,mocks,utils,i18n}/  assets/  docker/  tools/
 ```
+
+Project documentation is stored outside the code folders in `../docs/`.
 
 ## Checks
 ```powershell

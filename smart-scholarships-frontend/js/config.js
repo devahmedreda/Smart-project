@@ -41,7 +41,7 @@ export const CONFIG = Object.freeze({
   }),
 });
 
-/** Enum values — MUST be identical to the backend (see docs/API_CONTRACT.md §Enums). */
+/** Enum values — MUST be identical to the backend (see docs/frontend/API_CONTRACT.md §Enums). */
 export const ROLES = Object.freeze({ STUDENT: "Student", PROVIDER: "Provider", ADMIN: "Admin" });
 
 export const APPLICATION_STATUS = Object.freeze({

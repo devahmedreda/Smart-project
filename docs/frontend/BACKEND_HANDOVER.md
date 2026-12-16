@@ -1,6 +1,6 @@
 # Backend implementation and frontend connection
 
-The API described in [API_CONTRACT.md](API_CONTRACT.md) is implemented in the sibling `backend/` directory. The frontend's `js/mocks/server.js` remains available as a browser-only demo reference.
+The API described in [API_CONTRACT.md](API_CONTRACT.md) is implemented in the repository's `backend/` directory. The frontend's `js/mocks/server.js` remains available as a browser-only demo reference.
 
 ## Start the complete app
 

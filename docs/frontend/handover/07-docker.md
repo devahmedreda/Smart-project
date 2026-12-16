@@ -7,7 +7,7 @@
 - Tested: build, start, `healthy` status, env generation in 3 modes (default, proxy, special characters in values), `nginx -t`.
 
 ## Files
-`Dockerfile docker-compose.yml .dockerignore .gitattributes docker/*` · `docs/DOCKER.md`
+`Dockerfile docker-compose.yml .dockerignore .gitattributes docker/*` · `docs/frontend/DOCKER.md`
 
 ## How to try it
 ```powershell

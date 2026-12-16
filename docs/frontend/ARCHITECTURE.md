@@ -25,7 +25,7 @@ flowchart LR
   FastAPI --> Browser
 ```
 
-`js/api.js` is the only frontend module that sends requests. In real mode, the API validates the request, loads the current user from a signed JWT when required, checks the role and resource ownership, performs the database operation, then returns JSON matching `docs/API_CONTRACT.md`. Mock mode returns similar shapes from `js/mocks/server.js` and persists demo state in browser storage.
+`js/api.js` is the only frontend module that sends requests. In real mode, the API validates the request, loads the current user from a signed JWT when required, checks the role and resource ownership, performs the database operation, then returns JSON matching `docs/frontend/API_CONTRACT.md`. Mock mode returns similar shapes from `js/mocks/server.js` and persists demo state in browser storage.
 
 ## Backend modules
 
@@ -69,7 +69,7 @@ erDiagram
 
 The relationships and constraints are declared in SQLAlchemy models. The app creates missing tables on startup and adds a one-time status snapshot for older applications that do not yet have history. This is an additive upgrade; the app does not currently run versioned schema migrations, so back up data before changing existing table layouts.
 
-Database deliverables generated from the running model definitions are in [`backend/artifacts/database/`](../../backend/artifacts/database/): a schema-only SQLite database, its SQL DDL, the ERD image, and table screenshots.
+Database deliverables generated from the running model definitions are in [`docs/database/`](../database/): a schema-only SQLite database, its SQL DDL, the ERD image, and table screenshots.
 
 ## Main user flows
 
@@ -101,4 +101,4 @@ This is a deterministic, explainable prototype. It does **not** use a trained AI
 - `css/` holds tokens, shared page layout, components, and page-specific styling.
 - `js/components/` builds shared navigation and cards; `js/pages/` contains each screen's behavior.
 - `js/i18n/` contains Arabic and English interface strings; `js/mocks/` implements the browser-only demo.
-- `docs/API_CONTRACT.md` is the shared frontend/backend response contract. `docs/شرح-المشروع.md` explains the complete project in Arabic.
+- `docs/frontend/API_CONTRACT.md` is the shared frontend/backend response contract. `docs/frontend/شرح-المشروع.md` explains the complete project in Arabic.

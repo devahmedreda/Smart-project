@@ -22,7 +22,7 @@ See `ARCHITECTURE.md → How to add…`.
 2. Walk the pages you touched in **Arabic and English**, desktop and a ~375px phone width; no horizontal scroll.
 3. DevTools console has no errors.
 4. If you changed an endpoint shape: updated `api.js`, `mocks/server.js` **and** `API_CONTRACT.md`.
-5. If you added a page: added to `Dockerfile` COPY list and `docs/PAGES.md`.
+5. If you added a page: added to `Dockerfile` COPY list and `docs/frontend/PAGES.md`.
 
 ## Git
 Branches `feature/<short-name>`, `fix/<short-name>`; small PRs; commit messages in English, imperative ("Add applicants table"). `.gitattributes` forces LF for shell scripts — don't change it.

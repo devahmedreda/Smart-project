@@ -1,6 +1,6 @@
 /**
  * Seed data for MOCK MODE only (CONFIG.USE_MOCK = true).
- * Shapes follow docs/API_CONTRACT.md. Fields marked "mock-only" never come from the real API.
+ * Shapes follow docs/frontend/API_CONTRACT.md. Fields marked "mock-only" never come from the real API.
  *
  * Demo accounts (mock only — passwords are stored in plain text HERE ONLY because this is fake data;
  * the real backend stores Bcrypt hashes):

@@ -8,7 +8,7 @@
 - Runtime switch: `js/env.js` (`USE_MOCK`, `API_BASE_URL`, `DEMO_LOGIN`).
 
 ## Files
-`js/env.js config.js api.js auth.js` · `js/mocks/server.js seed.js` · `docs/API_CONTRACT.md AUTH_FLOW.md`
+`js/env.js config.js api.js auth.js` · `js/mocks/server.js seed.js` · `docs/frontend/API_CONTRACT.md AUTH_FLOW.md`
 
 ## How to try it
 Login page → demo buttons (mock mode). DevTools → Application → Local Storage: `ssp.token`, `ssp.user`, `ssp.mockDb`. Delete `ssp.mockDb` to reset demo data.

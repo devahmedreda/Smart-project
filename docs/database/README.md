@@ -39,7 +39,7 @@
 لإعادة رسم صور الجداول بعد أي تحديث للـschema، ثبّت Pillow في بيئة Python ثم نفّذ:
 
 ```powershell
-python backend/tools/render_database_screenshots.py backend/artifacts/database/smart_scholarships_schema.sqlite3
+python docs/tools/render_database_screenshots.py docs/database/smart_scholarships_schema.sqlite3
 ```
 
 يجب تحديث ملف العرض وصوره من تعريفات `models.py` عند تغيير الجداول. التطبيق ينشئ الجداول الجديدة عند التشغيل، ويسجل لقطة أولية لحالة الطلبات الموجودة التي لا تملك سجلًا تاريخيًا بعد.

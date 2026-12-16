@@ -1,4 +1,4 @@
-# المسار 8: التكامل والجودة
+# Track 8: Integration and Quality
 
 ## لماذا أُضيف هذا المسار؟
 
@@ -34,9 +34,9 @@
 
 ## مراجع التكامل
 
-- [عقد API](../API_CONTRACT.md)
-- [دليل صفحات الموقع](../PAGES.md)
-- [معمارية النظام](../ARCHITECTURE.md)
-- [خطوات التسليم السابقة](../handover/README.md)
-- [شرح قاعدة البيانات](09-قاعدة-البيانات.md)
-- [رسومات النظام](رسومات-النظام.md)
+- [API Contract](../frontend/API_CONTRACT.md)
+- [Pages Guide](../frontend/PAGES.md)
+- [System Architecture](../frontend/ARCHITECTURE.md)
+- [Handover Steps](../frontend/handover/README.md)
+- [Database](09-database.md)
+- [System Diagrams](system-diagrams.md)

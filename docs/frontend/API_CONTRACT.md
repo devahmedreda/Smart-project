@@ -98,7 +98,7 @@ Provider adds: `"organization_name": "...", "country": "UK", "official_website":
 `201` → the public user object (see `GET /auth/me`). Errors: `409 EMAIL_EXISTS`, `422 WEAK_PASSWORD | VALIDATION_ERROR`.
 
 ### 🟢 `POST /auth/login` — public
-Request (**JSON**, not OAuth2 form-data — see `docs/ملاحظات.md` §3.1): `{ "email": "...", "password": "..." }`
+Request (**JSON**, not OAuth2 form-data — see `docs/frontend/ملاحظات.md` §3.1): `{ "email": "...", "password": "..." }`
 
 `200`:
 ```json

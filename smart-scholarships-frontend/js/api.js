@@ -2,7 +2,7 @@
  * The ONLY file that talks to the backend.
  *
  * Every endpoint the UI uses is listed in the `api` object at the bottom — that list
- * mirrors docs/API_CONTRACT.md one-to-one. When the backend changes a path or a payload,
+ * mirrors docs/frontend/API_CONTRACT.md one-to-one. When the backend changes a path or a payload,
  * change it here (and in the contract), not in the pages.
  *
  * Mock mode (CONFIG.USE_MOCK): requests are answered by js/mocks/server.js with the
@@ -173,7 +173,7 @@ function xhrUpload(method, url, formData, headers, onProgress) {
 }
 
 /* ==========================================================================
-   Endpoints — keep in sync with docs/API_CONTRACT.md
+   Endpoints — keep in sync with docs/frontend/API_CONTRACT.md
    ========================================================================== */
 export const api = {
   public: {

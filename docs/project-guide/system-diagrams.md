@@ -1,10 +1,10 @@
-# رسومات النظام
+# System Diagrams
 
 ## الرسومات الأصلية
 
-يحتوي [ملف الرسومات العربي PDF](../../output/pdf/smart-scholarships-diagrams-ar.pdf) على خمس صور مفاهيمية: المخطط السياقي، تدفق البيانات، حالات الاستخدام، الكيانات والعلاقات، ومخطط سير التقديم. هذه الرسومات تشرح فكرة النظام وأدوار المستخدمين.
+The [Arabic diagram PDF](../diagrams/smart-scholarships-diagrams-ar.pdf) contains five conceptual diagrams: context, data flow, use cases, entity relationships, and the application flow. They explain the system and user roles.
 
-الرسم التالي للـERD ولقطات الجداول في [شرح قاعدة البيانات](09-قاعدة-البيانات.md) مبنية على تعريف SQLAlchemy الحالي؛ اعتمد عليها عند شرح قاعدة التنفيذ الفعلية.
+The ERD and table screenshots in the [Database explanation](09-database.md) match the current SQLAlchemy models.
 
 ## 1. المخطط السياقي
 
@@ -76,7 +76,7 @@ erDiagram
   SCHOLARSHIPS ||--o{ SAVED_SCHOLARSHIPS : تحفظ
 ```
 
-توجد صورة أوضح بالأعمدة والمفاتيح في [لقطة ERD الفعلية](../../../backend/artifacts/database/screenshots/erd.png).
+See the [database ERD image](../database/screenshots/erd.png) for the table columns and keys.
 
 ## 5. مخطط سير التقديم
 

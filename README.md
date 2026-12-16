@@ -4,13 +4,14 @@
 
 ## أين أجد الشروحات؟
 
-- [دليل الشروحات حسب مسارات التنفيذ](smart-scholarships-frontend/docs/شرح-المسارات/README.md): ملفات عربية منفصلة تشرح كل مسار ودوره والملفات التي تنفذه.
-- [رسومات النظام](smart-scholarships-frontend/docs/شرح-المسارات/رسومات-النظام.md): المخطط السياقي وتدفق البيانات وحالات الاستخدام وERD ومسار التقديم.
-- [ملف الرسومات PDF](smart-scholarships-frontend/output/pdf/smart-scholarships-diagrams-ar.pdf).
-- [شرح المشروع الكامل](smart-scholarships-frontend/docs/شرح-المشروع.md).
-- [شرح قاعدة البيانات ولقطات الجداول](smart-scholarships-frontend/docs/شرح-المسارات/09-قاعدة-البيانات.md).
+- [فهرس الوثائق والشرح](docs/frontend/README.md).
+- [Project Guide](docs/project-guide/README.md): ملفات منفصلة تشرح كل مسار.
+- [System Diagrams](docs/project-guide/system-diagrams.md): السياق وتدفق البيانات وحالات الاستخدام وERD ومسار التقديم.
+- [ملف الرسومات PDF](docs/diagrams/smart-scholarships-diagrams-ar.pdf).
+- [شرح المشروع الكامل](docs/frontend/شرح-المشروع.md).
+- [Database explanation and table screenshots](docs/project-guide/09-database.md).
 
-توجد صورة منفصلة لمخطط ERD ولكل جدول داخل [مجلد لقطات قاعدة البيانات](backend/artifacts/database/screenshots/).
+توجد صورة منفصلة لمخطط ERD ولكل جدول داخل [مجلد لقطات قاعدة البيانات](docs/database/screenshots/).
 
 ## أجزاء المشروع
 
@@ -18,7 +19,7 @@
 |---|---|---|
 | Frontend | smart-scholarships-frontend/ | صفحات الموقع والتصميم والتفاعل مع المستخدم |
 | Backend | backend/ | API والتحقق والصلاحيات وقواعد العمل |
-| Database | backend/app/models.py وbackend/artifacts/database/ | الجداول والعلاقات ولقطات المخطط |
+| Database | backend/app/models.py وdocs/database/ | الجداول والعلاقات ولقطات المخطط |
 
 ## التشغيل المحلي
 
@@ -33,4 +34,4 @@ docker compose up --build -d
 - توثيق API: http://localhost:8000/docs
 - فحص حالة Backend: http://localhost:8000/healthz
 
-لإعدادات التشغيل والحسابات التجريبية، راجع [README الواجهة](smart-scholarships-frontend/README.md) و[دليل Docker](smart-scholarships-frontend/docs/DOCKER.md).
+لإعدادات التشغيل والحسابات التجريبية، راجع [README الواجهة](smart-scholarships-frontend/README.md) و[دليل Docker](docs/frontend/DOCKER.md).

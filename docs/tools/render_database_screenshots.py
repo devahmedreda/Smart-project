@@ -1,7 +1,7 @@
 """Render readable PNG snapshots from the SQLite schema-only deliverable.
 
 This helper is for project presentation assets; Pillow is not a backend dependency.
-Run with: python backend/tools/render_database_screenshots.py [path-to-sqlite-file]
+Run with: python docs/tools/render_database_screenshots.py [path-to-sqlite-file]
 """
 
 from __future__ import annotations
@@ -13,8 +13,8 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 
-ROOT = Path(__file__).resolve().parents[1]
-ARTIFACTS = ROOT / "artifacts" / "database"
+ROOT = Path(__file__).resolve().parents[2]
+ARTIFACTS = ROOT / "docs" / "database"
 SCREENSHOTS = ARTIFACTS / "screenshots"
 DEFAULT_DATABASE = ARTIFACTS / "smart_scholarships_schema.sqlite3"
 

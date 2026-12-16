@@ -1,7 +1,7 @@
 /**
  * MOCK BACKEND — used only when CONFIG.USE_MOCK = true.
  *
- * It imitates the FastAPI backend described in docs/API_CONTRACT.md:
+ * It imitates the FastAPI backend described in docs/frontend/API_CONTRACT.md:
  *  - same paths, methods, status codes, JSON shapes and error format ({detail, code})
  *  - JWT-like tokens (unsigned) carrying { sub, role, name, exp }
  *  - role checks (403) and ownership checks, like the real Dependencies should do

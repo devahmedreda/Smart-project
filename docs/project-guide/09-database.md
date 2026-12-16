@@ -1,4 +1,4 @@
-# المسار 9: Backend وقاعدة البيانات والرسومات
+# Track 9: Database
 
 ## لماذا أُضيف هذا المسار؟
 
@@ -18,9 +18,9 @@
 | application_status_history | سجل انتقالات حالة الطلب والفاعل والوقت |
 | saved_scholarships | جدول ربط المنح التي حفظها الطالب |
 
-مسارات Backend تنفذ هذه القواعد في routers وservices، وتربطها بنماذج SQLAlchemy. العلاقات الكاملة موضحة في [رسومات النظام](رسومات-النظام.md) وفي لقطة ERD أدناه.
+Backend routes and services apply these rules through SQLAlchemy models. The relationships are shown in [System Diagrams](system-diagrams.md) and the ERD image below.
 
-![مخطط العلاقات الفعلي للجداول](../../../backend/artifacts/database/screenshots/erd.png)
+![Current database relationships](../database/screenshots/erd.png)
 
 ## صور تعريف الجداول
 
@@ -28,38 +28,39 @@
 
 ### حسابات المستخدمين
 
-![جدول users](../../../backend/artifacts/database/screenshots/table-users.png)
+![users table](../database/screenshots/table-users.png)
 
 ### الملفات الأكاديمية
 
-![جدول student_profiles](../../../backend/artifacts/database/screenshots/table-student_profiles.png)
+![student_profiles table](../database/screenshots/table-student_profiles.png)
 
 ### الجهات المانحة
 
-![جدول providers](../../../backend/artifacts/database/screenshots/table-providers.png)
+![providers table](../database/screenshots/table-providers.png)
 
 ### المنح الدراسية
 
-![جدول scholarships](../../../backend/artifacts/database/screenshots/table-scholarships.png)
+![scholarships table](../database/screenshots/table-scholarships.png)
 
 ### طلبات التقديم
 
-![جدول applications](../../../backend/artifacts/database/screenshots/table-applications.png)
+![applications table](../database/screenshots/table-applications.png)
 
 ### سجل تغيّر الحالات
 
-![جدول application_status_history](../../../backend/artifacts/database/screenshots/table-application_status_history.png)
+![application_status_history table](../database/screenshots/table-application_status_history.png)
 
 ### المنح المحفوظة
 
-![جدول saved_scholarships](../../../backend/artifacts/database/screenshots/table-saved_scholarships.png)
+![saved_scholarships table](../database/screenshots/table-saved_scholarships.png)
 
 ## ملفات قاعدة البيانات
 
 - backend/app/models.py: تعريف الجداول والقيود والفهارس.
-- backend/artifacts/database/schema.sql: أوامر إنشاء الجداول.
-- backend/artifacts/database/smart_scholarships_schema.sqlite3: قاعدة عرض فارغة تحتوي على البنية فقط.
-- backend/artifacts/database/screenshots/: الصور السابقة.
+- docs/database/schema.sql: أوامر إنشاء الجداول.
+- docs/database/smart_scholarships_schema.sqlite3: قاعدة عرض فارغة تحتوي على البنية فقط.
+- docs/database/screenshots/: الصور السابقة.
+- docs/tools/render_database_screenshots.py: أداة إعادة توليد صور الجداول وERD.
 - backend/app/database.py: إعداد محرك SQLAlchemy والجلسات.
 
 قاعدة التشغيل في Docker تحفظ في volume اسمه scholarship-data. ملف SQLite المرفق هنا للشرح والعرض، ولا يستبدل قاعدة التشغيل. عند بدء Backend تُنشأ الجداول المفقودة، ويضيف التطبيق سجلًا أوليًا لتاريخ حالات الطلبات القديمة التي لا تملك تاريخًا.

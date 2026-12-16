@@ -8,10 +8,10 @@
 - Accessibility basics: labels on inputs, skip link, `aria-live` on result areas, `role="alert"` for errors, visible focus.
 
 ## Files
-`tools/check-i18n.mjs` · `docs/CONTRIBUTING.md` (definition of done)
+`tools/check-i18n.mjs` · `docs/frontend/CONTRIBUTING.md` (definition of done)
 
 ## How to try it
-Use the smoke test in `docs/BACKEND_HANDOVER.md §5` — it works both in mock mode and against the real backend.
+Use the smoke test in `docs/frontend/BACKEND_HANDOVER.md §5` — it works both in mock mode and against the real backend.
 
 ## Needs from the backend
 Run the smoke test after integration and report mismatches (endpoint + request + response).

@@ -1,4 +1,4 @@
-# المسار 8: التشغيل وDocker
+# Track 7: Docker and Deployment
 
 ## لماذا أُضيف هذا المسار؟
 
@@ -49,4 +49,4 @@ USE_MOCK يختار بين mock داخل المتصفح والـAPI الحقيق
 - smart-scholarships-frontend/Dockerfile وsmart-scholarships-frontend/docker/: خدمة الواجهة وإعدادات nginx.
 - backend/Dockerfile: صورة Python وFastAPI.
 - backend/app/config.py: قراءة إعدادات التشغيل.
-- docs/DOCKER.md: تفاصيل المتغيرات والتشغيل.
+- docs/frontend/DOCKER.md: تفاصيل المتغيرات والتشغيل.
