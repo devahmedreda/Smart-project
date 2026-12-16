@@ -45,6 +45,7 @@ The default local database file is `backend/data/scholarships.db`. Set environme
 |---|---|
 | [docs/API_CONTRACT.md](docs/API_CONTRACT.md) | **Backend** — every endpoint, JSON shapes, error codes |
 | [docs/شرح-المشروع.md](docs/شرح-المشروع.md) | **الفريق والمناقشة** — شرح عربي للواجهة والـBackend والداتا والتشغيل |
+| [docs/شرح-المسارات/README.md](docs/شرح-المسارات/README.md) | شرح عربي مستقل لكل مسار تنفيذ، مع الرسومات ولقطات قاعدة البيانات |
 | [docs/BACKEND_HANDOVER.md](docs/BACKEND_HANDOVER.md) | API implementation, database configuration, and integration notes |
 | [docs/ملاحظات.md](docs/ملاحظات.md) | **Team** — missing endpoints and decisions to agree on |
 | [docs/handover/](docs/handover/README.md) | One handover file per delivery step |
